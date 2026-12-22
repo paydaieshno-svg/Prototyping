@@ -172,9 +172,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     :focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 55%, white); outline-offset: 2px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-    .logo-lockup { height: 44px; width: auto; }
-    .logo-emblem { width: 36px; height: 36px; object-fit: contain; }
-    .landing .logo-lockup { height: 72px; margin: 0 auto 18px; }
+    .bank-logo {
+      display: block;
+      width: 148px;
+      height: auto;
+      object-fit: contain;
+    }
+    .brand-mini .bank-logo { width: 98px; min-width: 0; }
+    html[data-theme="dark"] .bank-logo {
+      background: white;
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+    html[data-theme="dark"] .entry .bank-logo { width: 164px; padding: 8px 12px; }
+    @media (max-width: 480px) {
+      .brand-mini .bank-logo { width: 90px; }
+      .topbar .top-actions { gap: 4px; }
+      .topbar .top-actions #roleSwitch { max-width: clamp(74px, calc(100vw - 275px), 105px); padding-inline: 6px !important; }
+    }
 
     .banner {
       text-align: center;
@@ -641,10 +656,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       #roleSwitch { max-width: 132px; }
       .large-title { font-size: 32px; }
       .role-grid, .offer-grid { grid-template-columns: 1fr; }
-      .logo-lockup { height: 36px; }
       .icon-btn, #resetBtn { width: 40px; height: 40px; min-height: 40px; }
     }
-    @media (max-width: 430px) {
+    @media (max-width: 480px) {
       .brand-mini div { display: none; }
       #roleSwitch { max-width: 118px; font-size: 13px; }
       .topbar { padding-inline: 10px; }
@@ -664,8 +678,7 @@ body{font-size:16px}h1,h2,.amount,.landing h1{letter-spacing:normal}
 .portal{max-width:1130px;margin:auto;display:grid;grid-template-columns:46% 54%;background:var(--bg-elev);border-radius:32px;padding:12px;box-shadow:0 22px 80px #39142b10;width:100%}
 .entry{padding:24px clamp(22px,4vw,60px) 32px;align-self:center}
 .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.entry header{font-weight:650;font-size:15px}.entry header span{display:flex;align-items:center;gap:12px}
-.landing h1{text-align:right;font-size:48px;margin:50px 0 10px}
+.landing h1{text-align:right;font-size:48px;margin:32px 0 10px}
 .entry p,.entry small,.balance small{color:var(--secondary);line-height:1.85}
 .entry p{margin:0 0 32px}
 .entry .role{display:flex;align-items:center;width:100%;text-align:right;background:var(--bg-fill-2);border:0;border-radius:18px;padding:16px;gap:14px;margin:10px 0;transition:transform .2s}
@@ -695,7 +708,7 @@ html[data-theme=dark] .primary{background:#a32142}
 </head>
 <body>
   <div id="landing" class="landing">
-    <main class="portal"><div class="entry"><header class="between"><span><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#a32142"/><path d="M10 32h28M12 27h24M15 23a9 9 0 0 1 18 0M24 8v3M11 13l3 3M37 13l-3 3" fill="none" stroke="#ffe4ac" stroke-width="2.5" stroke-linecap="round"/></svg> بانک ملی ایران</span><button class="icon-btn" id="landingTheme" aria-label="تغییر حالت روشن و تیره"></button></header>
+    <main class="portal"><div class="entry"><header class="between"><img class="bank-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMjQ4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhaW4iIHgxPSIwIiB5MT0iMCIgeDI9IjAuOSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmY5NDE3Ii8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiNmZmJkMjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmY3NzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IndoZWF0IiB4Mj0iMC42IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmY5ODQiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2ZmZGMzNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYWMxNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxnIGlkPSJibWktbGVmdCIgc3Ryb2tlPSIjMTYwZTA0IiBzdHJva2Utd2lkdGg9IjEuNDUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICA8cGF0aCBmaWxsPSJ1cmwoI2dyYWluKSIgZD0iTTMzOSA2OVEzMzYgNTUgMzQzIDQ4UTM1MSA0MiAzNTMgMzZRMzU4IDQ0IDM1MCA1NEwzNDQgNjlaTTMyNSAxMDNRMzIwIDkyIDMyNSA4M1EzMzAgNzMgMzMwIDY3UTMzNyA3MyAzMzQgODVMMzMwIDEwMVpNMzIxIDEzN1EzMTQgMTI3IDMxOSAxMTZRMzIzIDEwNiAzMjEgMTAxUTMzMCAxMDYgMzI5IDExN0wzMjYgMTM4Wk0zMjQgMTcxUTMxNiAxNjYgMzE4IDE1NEwzMTYgMTM3UTMyNiAxNDIgMzI4IDE1NkwzMjkgMTc0Wk0zMzkgMjAxUTMyNyAxOTggMzI2IDE4NVEzMjQgMTc2IDMyMCAxNzJRMzMyIDE3MiAzMzcgMTg0TDM0NCAyMDJaTTM2NCAyMjNRMzUyIDIyNiAzNDQgMjE1TDMzNCAyMDRRMzQ3IDIwMyAzNTUgMjEwTDM2OSAyMjNaTTM5NCAyMzRRMzg3IDI0MyAzNzEgMjM2UTM2MyAyMzIgMzU1IDIzM1EzNjUgMjI1IDM3OCAyMjhaIi8+CiAgICAgIDxwYXRoIGZpbGw9InVybCgjd2hlYXQpIiBkPSJNMzQ0IDY5UTM0MiA1NiAzNTUgNDdRMzYyIDQxIDM2OCA0MVEzNjEgNDggMzYwIDU2Wk0zMjkgMTAxUTMyNyA4OCAzMzMgODBMMzQzIDYyUTM0NiA3MiAzNDEgODJaTTMyNSAxMzhRMzIwIDEyNyAzMjUgMTE1TDMzMCA5OFEzMzkgMTEyIDMzMCAxMzBaTTMzMyAxNzVRMzE4IDE2MyAzMjQgMTQxUTMzNCAxNDkgMzMzIDE2MlpNMzQ3IDIwNFEzMzQgMTk4IDMzMyAxODJMMzMxIDE2OVEzNDQgMTc1IDM0NSAxOTFaTTM3MiAyMjVRMzU5IDIyNCAzNTIgMjE1TDM0MSAyMDBRMzU2IDIwMyAzNjUgMjE0Wk0zOTcgMjM0UTM4MiAyNDAgMzY4IDIyNkwzNTggMjIxUTM3MyAyMTggMzg1IDIyNloiLz4KICAgICAgPHBhdGggZmlsbD0idXJsKCN3aGVhdCkiIGQ9Ik0zNDEgNzdRMzQzIDYxIDM1NyA1NUwzNzAgNTBRMzY2IDYyIDM1NiA2NlEzNDcgNzAgMzQxIDc3Wk0zMzIgMTA1UTMzMCA5MyAzNDAgODJMMzUyIDcwUTM1MyA4NSAzNDQgOTNRMzM2IDk5IDMzMiAxMDVaTTMzMCAxMzlRMzI0IDEyNiAzMzEgMTE0TDM0MiAxMDBRMzQ0IDExNiAzMzcgMTI2UTMzMyAxMzMgMzMwIDEzOVpNMzQwIDE3NFEzMjcgMTY4IDMyOSAxNTNMMzMyIDEzNFEzNDAgMTQyIDM0MCAxNTZRMzM5IDE2NiAzNDAgMTc0Wk0zNTMgMjAyUTM0MCAxOTkgMzM4IDE4M0wzMzggMTY1UTM1MCAxNzIgMzUxIDE4NEwzNTMgMjAyWk0zNzcgMjI0UTM2MyAyMjAgMzU3IDIwOUwzNTEgMTk1UTM2NCAxOTcgMzcwIDIwOEwzNzcgMjI0Wk0zOTcgMjMyUTM4MyAyMzAgMzc3IDIyNEwzNjggMjEzUTM4NiAyMTIgMzk3IDIzMloiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZjQ3NyIgZD0iTTQwNSAyMzRRMzk2IDI0NSAzOTAgMjQzTDM4MSAyNDJRMzkwIDIzOCAzOTQgMjMyTDM4NCAyMjVRMzk3IDIyMyA0MDUgMjM0WiIvPgogICAgPC9nPgogICAgPGcgaWQ9ImJtaS1yZWQtaGFsZiI+CiAgICAgIDxwYXRoIGQ9Ik0zODggMTAxQzM2MiAxMTUgMzY1IDE0NiAzODUgMTUxQzM3MiAxMzcgMzc2IDExNCAzODggMTAxWiIvPgogICAgICA8cGF0aCBkPSJNMzkzIDEwMUMzNzMgMTE5IDM4MSAxNDYgMzk4IDE1NUwzODkgMTU4UTM5OSAxNTkgNDA1IDE1N1YxNTJDMzg5IDE0NCAzODIgMTIxIDM5MyAxMDFaIi8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxnIGZpbGw9IiNmMTE5MjQiPgogICAgPHBhdGggZD0iTTI1OCAxMDhDMjU0IDEyMCAyNTAgMTM4IDI1MyAxNDVRMjU2IDE1MSAyNjMgMTQxUTI2MSAxNTYgMjU0IDE2MUMyNDQgMTY2IDI0NCAxNTAgMjQ3IDEzOFEyNTIgMTE1IDI1OCAxMDhaTTI0MiAxODlMMjQ4IDE3OVEyNTAgMTc3IDI1OCAxODVMMjUyIDE5NVoiLz4KICAgIDxwYXRoIGQ9Ik0yNTAgOTFRMjQwIDEwOCAyMzggMTMwUTIzNiAxNDkgMjQ0IDE0MUMyNDIgMTUzIDIzNSAxNjQgMjMwIDE1N1EyMjcgMTUzIDIzMSAxMzZRMjM2IDEwOSAyNTAgOTFaIi8+CiAgICA8cGF0aCBkPSJNMzAyIDYwTDI5OSA2NlEyNTMgOTQgMjQyIDEwM0wyMzYgMTA1TDI0MyA5NlEyNjYgODAgMzAyIDYwWiIvPgogICAgPHBhdGggZD0iTTI0NCA5MVEyMjkgMTAyIDIyNyAxMTdDMjI0IDEzNiAyMTAgMTQ2IDE4OCAxNDdMMTYxIDE0OFExNDYgMTQ4IDE0OCAxMzhRMTQyIDE1MSAxNDcgMTU3UTE1MSAxNjQgMTcyIDE2MkMyMDkgMTYxIDIyMiAxNDggMjI3IDEyOUwyMzMgMTEyUTIzNSAxMDMgMjQ0IDkxWk0yMjQgODdMMjMwIDc3UTIzMyA3NCAyNDAgODRMMjMzIDk0UTIyNiA5MSAyMjQgODdaIi8+CiAgICA8cGF0aCBkPSJNMTM2IDgwTDEzOCA3N0wxNDEgODFMMTQ0IDc3TDE0NiA3OUwxNDkgNzVRMTUyIDgyIDE0NiA4MlExNDMgODUgMTQxIDgzUTEzNCA4OCAxMzYgODBaTTE0MCA5M0wxNDggOTBRMTQ1IDk0IDE0MyAxMDFMMTQxIDExMFExNDggMTAyIDE0OSAxMTNRMTQ5IDEyMyAxNDMgMTI1TDEzOCAxMjFMMTM1IDEzMVExNDMgMTM0IDE0MSAxNDNMMTM1IDE1MlExMzcgMTQ1IDEyOCAxNDNRMTIzIDE0MSAxMjggMTM0TDEzMiAxMzFaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KICAgIDxwYXRoIGQ9Ik0xMDMgOTdROTcgMTAyIDkxIDEzNFE4NSAxNDQgODMgMTU0UTk0IDE0NCA5NyAxMzBMMTAzIDk3Wk0xMTEgMTIzUTEwNCAxNDAgMTAzIDE1MkMxMDAgMTcxIDEyNyAxNjQgMTM2IDE1MVExMzQgMTM0IDEyOCAxMzRRMTQyIDEzMiAxNDEgMTQ3QzE0MCAxNjYgMTI4IDE3OCAxMTIgMTc4QzkyIDE3OCA5NSAxNTUgMTAyIDE0MFExMDYgMTI4IDExMSAxMjNaIi8+CiAgICA8cGF0aCBkPSJNNzAgMTAyUTY1IDEwOCA1OSAxMzBRNTYgMTQ1IDUxIDE1MUw0NiAxNjFRNTcgMTU0IDYxIDE0MlpNNTYgMTUzUTUxIDE2NCAzNCAxNzBRNDYgMTYyIDUzIDE1MlpNNzggMTI5UTc4IDE0MyA2OCAxNDdMNTYgMTU2UTUwIDE2MSA0NSAxNjJRNTkgMTQ1IDcwIDE0MFE3NSAxMzcgNzggMTI5Wk01MiAxODVMNjAgMTc0TDY4IDE4MEw3NCAxNzJMODUgMTc5TDc3IDE5MEw2OSAxODRMNjMgMTkyWiIvPgogICAgPHBhdGggZD0iTTQ1IDExOVE0MSAxMjUgMzkgMTQyQzM2IDE1OCAxOCAxNjggNyAxNjNRMCAxNTkgMTAgMTMwQzIgMTQzIC00IDE2MiAyIDE3MkMxMCAxODQgMjkgMTc5IDM3IDE2M1E0NCAxNDkgNDUgMTE5Wk0xOSAxNDFMMjUgMTMwTDM0IDEzN0wyOCAxNDhaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiNmZmY4OGIiIHN0cm9rZT0iIzE2MGUwNCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0zNjMgMjlRMzcyIDIwIDM4OSAxNVE0MDQgMTEgNDA2LjUgMlE0MTEgMTEgNDI0IDE0UTQ0MiAyMCA0NTAgMjlMNDMxIDUzUTQwNyAzOCAzODIgNTNaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjExOTI0IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMzkxIDI1TDM5NiAzOE0zOTggMjZRNDAwIDMxIDQwMiAyNVE0MDUgMzAgNDA2IDI0TTM5OCAyNkw0MDIgMzVNNDA5IDMxTDQxMCAzMk00MTIgMjVMNDE4IDM3TDQyMyAyNSIvPgogIDx1c2UgaHJlZj0iI2JtaS1sZWZ0Ii8+CiAgPGcgc3Ryb2tlPSIjMTYwZTA0IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI2dyYWluKSIgZD0iTTQ2OCA2OFE0NjEgNjEgNDU5IDUzTDQ1NCA0NEw0NTQgMzNMNDYxIDM3TDQ2NSAzNEw0NjcgNDBMNDcxIDQxTDQ3MCA0OUw0NzMgNTNMNDcxIDYxTDQ3MyA3MFoKICAgIE00ODUgMTAxTDQ3OCA4Nkw0NzUgNjZMNDg0IDcwTDQ4OCA2N0w0ODcgNzVMNDkwIDgwTDQ4NyA4NEw0ODkgOTJaCiAgICBNNDkyIDEzNkw0ODQgMTE3TDQ4NiA5OUw0OTIgMTAzTDQ5NiA5OUw0OTYgMTA1TDUwMCAxMTFMNDk3IDExN0w0OTkgMTIyTDQ5NSAxMzBaCiAgICBNNDg1IDE3MUw0ODMgMTUyTDQ5NCAxMzRMNDk5IDE0MUw0OTYgMTQ4TDQ5OSAxNTJMNDk1IDE1OEw0OTQgMTY1WgogICAgTTQ2NyAxOTlMNDc0IDE4MEw0ODUgMTY0TDQ5MSAxNjhMNDg4IDE3NEw0OTMgMTc3TDQ4NyAxODNMNDg2IDE4OUw0ODAgMTkxTDQ3OCAxOTZaCiAgICBNNDQ5IDIyMUw0NjIgMjAxTDQ4MSAxOThMNDc2IDIwNkw0NzcgMjA5TDQ3MCAyMTFMNDY4IDIxOEw0NjAgMjE5TDQ1NiAyMjNaCiAgICBNNDE3IDIzNUw0MzcgMjIyTDQ1OSAyMjJMNDUyIDIyN0w0NTIgMjMxTDQ0NCAyMzJMNDM5IDIzN0w0MzEgMjM1TDQyNiAyMzlaIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI3doZWF0KSIgZD0iTTQ2OSA2OEw0NTkgNjNMNDU1IDU2TDQ0OSA1M0w0NDcgNDhMNDQxIDQ3TDQ0MyAzOUw0NTAgNDBMNDQ5IDM2TDQ1NyAzOUw0NTcgNDRMNDYzIDQ4TDQ2MyA1NFoKICAgIE00ODEgOTlMNDcxIDkyTDQ2OSA4NEw0NjQgODFMNDY0IDc2TDQ1OSA3Mkw0NjAgNjNMNDY3IDY4TDQ3MyA2N0w0NzQgNzNMNDc5IDc3TDQ3OCA4M0w0ODEgODlaCiAgICBNNDg0IDEzM0w0NzcgMTI0TDQ3OSAxMTdMNDc0IDExMUw0NzYgMTA2TDQ3MyA5OUw0ODAgMTAyTDQ4NCA5OEw0ODUgMTA2TDQ4OSAxMTBMNDg2IDExNkw0ODkgMTIzWgogICAgTTQ3NCAxNjhMNDczIDE1OEw0NzYgMTUyTDQ3NCAxNDVMNDc5IDE0MEw0ODIgMTMwTDQ4NiAxMzdMNDkxIDE0MUw0ODggMTQ3TDQ5MCAxNTFMNDg0IDE1Nkw0ODQgMTYyWgogICAgTTQ2MSAxOTdMNDYyIDE4OEw0NjUgMTgxTDQ2NCAxNzVMNDcxIDE3M0w0NzQgMTY2TDQ4MCAxNjRMNDc3IDE3M0w0ODEgMTc3TDQ3NiAxODFMNDc1IDE4N0w0NjkgMTkwTDQ2NyAxOTVaCiAgICBNNDM4IDIxOUw0NDMgMjEyTDQ0NCAyMDZMNDUwIDIwNUw0NTMgMTk5TDQ2MiAxOTZMNDYwIDIwMkw0NjUgMjA1TDQ1OSAyMTBMNDU3IDIxNkw0NTAgMjE2TDQ0NyAyMTlaCiAgICBNNDE0IDIzMEw0MjIgMjIyTDQyNyAyMjFMNDMxIDIxNkw0MzggMjE3TDQ0MyAyMTRMNDQxIDIyMUw0NDUgMjI0TDQzOSAyMjVMNDM2IDIyOUw0MjYgMjI5TDQyMiAyMzJaIi8+CiAgICA8cGF0aCBzdHJva2U9IiMxYjEyMDYiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIiBkPSJNNDUzIDQ1UTQ4NiA4MyA0ODUgMTMyUTQ4MSAyMTMgNDEwIDIzNSIvPgogICAgPHBhdGggZmlsbD0iI2ZmZjQ3NyIgZD0iTTQwOCAyMzRRNDE3IDI0NSA0MjMgMjQzTDQzMiAyNDJRNDIzIDIzOCA0MTkgMjMyTDQyOSAyMjVRNDE2IDIyMyA0MDggMjM0WiIvPgogIDwvZz4KICA8ZWxsaXBzZSBjeD0iNDA2LjUiIGN5PSIyMzMuNSIgcng9IjkiIHJ5PSI1LjIiIGZpbGw9IiNmZmY3OGEiIHN0cm9rZT0iIzEyMGUwNiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICA8cGF0aCBkPSJNNDA2LjUgMjM5TDQxNiAyNDhIMzk3WiIgZmlsbD0iI2ZmZjc4YSIgc3Ryb2tlPSIjMTIwZTA2Ii8+CiAgPGVsbGlwc2UgY3g9IjQwNi41IiBjeT0iMTI4IiByeD0iNjAuNSIgcnk9IjgzIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8ZyBmaWxsPSIjZjExOTI0Ij4KICAgIDx1c2UgaHJlZj0iI2JtaS1yZWQtaGFsZiIvPgogICAgPHVzZSBocmVmPSIjYm1pLXJlZC1oYWxmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MTMgMCkgc2NhbGUoLTEgMSkiLz4KICAgIDxwYXRoIGQ9Ik0zOTggOTJRNDAyIDk4IDQwNi41IDkyUTQxMSA5OCA0MTUgOTJRNDE0IDEwMSA0MDYuNSA5NlEzOTkgMTAxIDM5OCA5MlpNNDAyIDEwMEw0MDYuNSAxMDJMNDExIDEwMEw0MTAgMTU5TDQwNi41IDE2NUw0MDMgMTU5WiIvPgogIDwvZz4KPC9zdmc+Cg==" alt="بانک ملی ایران"><button class="icon-btn" id="landingTheme" aria-label="تغییر حالت روشن و تیره"></button></header>
 <h1>ملی آتیه</h1><p>مدیریت پس‌انداز و مزایای کارکنان بانک ملی</p>
 <button class="role primary" data-enter="employee" data-emp="E-1005"><i data-ico="user"></i><span><b>پنل کارمند</b><small>دارایی من و مبلغ قابل برداشت</small></span><i data-ico="chevron"></i></button><button class="role " data-enter="employer" ><i data-ico="people"></i><span><b>امور کارکنان</b><small>دعوت همکاران و بررسی درخواست‌ها</small></span><i data-ico="chevron"></i></button><button class="role " data-enter="admin" ><i data-ico="building"></i><span><b>راهبری سامانه</b><small>همکاران تجاری و تسویه حساب‌ها</small></span><i data-ico="chevron"></i></button>
 <details><summary>ورود با کد پرسنلی آزمایشی</summary><form class="login-card" id="loginForm" autocomplete="on">
@@ -731,10 +744,9 @@ html[data-theme=dark] .primary{background:#a32142}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="brand-mini">
-        <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#a32142"/><path d="M10 32h28M12 27h24M15 23a9 9 0 0 1 18 0M24 8v3M11 13l3 3M37 13l-3 3" fill="none" stroke="#ffe4ac" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <img class="bank-logo" id="appLogo" alt="بانک ملی ایران">
         <div>
           <strong>ملی آتیه</strong>
-          <small>بانک ملی ایران</small>
         </div>
       </div>
       <div class="top-actions">
@@ -761,6 +773,7 @@ html[data-theme=dark] .primary{background:#a32142}
   <div id="overlay"></div>
 
   <script>
+    document.getElementById("appLogo").src = document.querySelector(".entry .bank-logo").src;
     const KEY = "melli-atiyeh-apple-v6";
     const SESSION = "melli-atiyeh-session";
     const DEMO_PASS = "1234";
